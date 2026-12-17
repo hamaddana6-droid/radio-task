@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELEG103 Medium-Wave Radio · M1–M4 Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#202A35;--ivory:#FAF7F0;--terra:#D47B57;--teal:#688A84;--stone:#B9B5AA;--card:color-mix(in srgb,var(--ivory) 70%,white);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ivory);color:var(--navy);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}h3{font-size:1.25rem}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 20px}
+section{padding:84px 0;position:relative}
+.eyebrow{display:inline-block;background:var(--navy);color:var(--ivory);font:600 .8rem Fredoka;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:99px;margin-bottom:12px}
+.lead{max-width:640px;color:color-mix(in srgb,var(--navy) 80%,var(--stone))}
+.wave{display:block;width:100%;height:24px;margin:10px 0 28px;color:var(--terra)}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ivory) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--stone)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:1.2rem}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav li a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem;transition:.2s}
+nav li a:hover,nav li a.on{background:var(--navy);color:var(--ivory)}
+#burger{display:none;background:none;border:2px solid var(--navy);border-radius:12px;padding:6px 12px;font:600 1rem Fredoka;color:var(--navy);cursor:pointer}
+@media(max-width:820px){#burger{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--ivory);padding:12px 20px;border-bottom:2px solid var(--stone)}nav ul.open{display:flex}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:var(--navy);border:2px solid var(--navy);border-radius:99px;padding:12px 26px;font:600 1.05rem Fredoka;text-decoration:none;box-shadow:0 4px 0 var(--navy);transition:.15s;cursor:pointer}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--navy)}
+/* hero */
+.hero{padding-top:50px;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:10px 0 16px}.hero h1 em{font-style:normal;color:var(--terra)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.chip{border:2px dashed var(--stone);border-radius:99px;padding:3px 14px;font-weight:700;font-size:.9rem;background:var(--card)}
+.hero-art{position:relative;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+.star{position:absolute;color:var(--terra);animation:tw 3s infinite}.star:nth-child(2){animation-delay:1s;color:var(--teal)}.star:nth-child(3){animation-delay:2s}
+@keyframes tw{50%{transform:scale(.5) rotate(40deg);opacity:.5}}
+.sig path{stroke-dasharray:6 8;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-28}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:380px;margin:auto}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--card);border:2px solid var(--navy);border-radius:var(--r);padding:22px;box-shadow:6px 6px 0 var(--stone);transition:.25s}
+.card:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:9px 9px 0 var(--teal)}
+.card .ico{width:76px;height:76px;background:var(--ivory);border:2px solid var(--navy);border-radius:50% 50% 50% 18px;display:grid;place-items:center;margin-bottom:12px}
+.card .ico svg{width:52px;height:52px}
+.spec{display:inline-block;background:var(--teal);color:var(--ivory);border-radius:99px;padding:2px 12px;font:600 .85rem Fredoka;margin:6px 6px 0 0}
+.card p{margin:.4em 0 0}
+.note{border-left:6px solid var(--terra);background:var(--card);border-radius:0 16px 16px 0;padding:12px 18px;margin:22px 0;font-size:.95rem}
+/* how */
+.alt{background:var(--navy);color:var(--ivory)}.alt .lead{color:var(--stone)}.alt .eyebrow{background:var(--terra);color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.alt .card{background:color-mix(in srgb,var(--navy) 88%,var(--stone));border-color:var(--stone);box-shadow:6px 6px 0 var(--teal);color:var(--ivory)}
+.formula{background:var(--ivory);color:var(--navy);border-radius:14px;padding:8px 14px;font:600 1.1rem Fredoka;display:inline-block;margin-top:10px}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:40px}
+.node{background:var(--ivory);color:var(--navy);border:2px solid var(--terra);border-radius:20px;padding:14px 18px;text-align:center;min-width:140px;font:600 1rem Fredoka;flex:1;max-width:210px}
+.node small{display:block;font:400 .8rem Nunito;color:var(--teal)}
+.arrow{align-self:center;color:var(--terra);font-size:1.8rem;animation:nudge 1.4s infinite}@keyframes nudge{50%{transform:translateX(5px)}}
+@media(max-width:700px){.arrow{transform:rotate(90deg);width:100%;text-align:center;animation:none}}
+/* steps */
+.prog{height:14px;border:2px solid var(--navy);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:30px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--terra) 0 10px,var(--navy) 10px 20px);transition:width .4s}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{display:grid;grid-template-columns:64px 1fr 62px;gap:16px;align-items:center;background:var(--card);border:2px solid var(--navy);border-radius:var(--r);padding:16px 20px;cursor:pointer;transition:.2s}
+.step:hover{transform:translateX(5px)}.step.done{background:color-mix(in srgb,var(--teal) 22%,var(--ivory));border-color:var(--teal)}
+.num{width:56px;height:56px;border-radius:50%;background:var(--terra);border:2px solid var(--navy);display:grid;place-items:center;font:600 1.5rem Fredoka}
+.step.done .num{background:var(--teal);color:var(--ivory)}.step.done .num::after{content:"✓"}.step.done .num span{display:none}
+.step svg{width:56px;height:56px}.step p{margin:2px 0 0;font-size:.95rem}
+.step small{color:var(--teal);font-weight:700}
+@media(max-width:560px){.step{grid-template-columns:52px 1fr}.step svg{display:none}}
+/* calc + sim */
+.panel{background:var(--card);border:2px solid var(--navy);border-radius:28px;padding:26px;box-shadow:8px 8px 0 var(--stone);margin-bottom:34px}
+.panel h3{margin-bottom:4px}.tag{font:600 .75rem Fredoka;background:var(--stone);border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;margin-top:16px}@media(max-width:760px){.sim{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin:12px 0 4px}
+input[type=number]{width:100%;border:2px solid var(--navy);border-radius:12px;padding:8px 12px;font:600 1rem Nunito;background:var(--ivory);color:var(--navy)}
+input[type=range]{-webkit-appearance:none;width:100%;height:14px;border-radius:99px;background:var(--stone);border:2px solid var(--navy);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--terra);border:3px solid var(--navy);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--terra);border:3px solid var(--navy);cursor:grab}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.read div{background:var(--ivory);border:2px solid var(--navy);border-radius:16px;padding:8px 12px}
+.read b{display:block;font:600 1.6rem Fredoka;color:var(--teal)}.read span{font-size:.8rem;font-weight:700;color:var(--navy)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:560px){.mini{grid-template-columns:1fr}}
+.out{border-radius:14px;padding:10px 14px;background:var(--ivory);border:2px dashed var(--teal);margin-top:12px;font-weight:700;min-height:48px}
+canvas{width:100%;height:auto;background:var(--ivory);border:2px solid var(--navy);border-radius:18px;display:block}
+.legend{display:flex;gap:16px;font-weight:700;font-size:.9rem;margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:22px;height:5px;border-radius:9px;vertical-align:middle;margin-right:6px}
+
+/* ===== Our Work Pipeline ===== */
+#work{background-image:radial-gradient(var(--stone) 1.4px,transparent 1.6px);background-size:26px 26px;border-top:3px dashed var(--stone)}
+.tl{position:relative;display:grid;gap:36px}
+.tl::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;border-left:4px dotted var(--terra)}
+.stage{position:relative;display:grid;grid-template-columns:72px 1fr;gap:20px}
+.badge{width:72px;height:72px;border-radius:50%;background:var(--terra);border:3px solid var(--navy);display:grid;place-items:center;font:600 1.7rem Fredoka;box-shadow:0 4px 0 var(--navy);z-index:1;position:relative}
+.stage:nth-child(even) .badge{background:var(--teal);color:var(--ivory)}
+.stage .card{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;background:var(--ivory)}
+.stage h3{font-size:1.4rem;margin:6px 0}
+.stage .lab{font:600 .75rem Fredoka;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.result{display:inline-block;font:600 .8rem Fredoka;border-radius:99px;padding:3px 12px;border:2px solid var(--navy);background:var(--stone)}
+.result.ok{background:var(--teal);color:var(--ivory)}
+.gal{position:relative;min-width:0}.vp{aspect-ratio:4/3;border:3px solid var(--navy);border-radius:20px;overflow:hidden;background:var(--card);position:relative;box-shadow:4px 4px 0 var(--stone)}
+.track{display:flex;height:100%;transition:transform .45s cubic-bezier(.4,.1,.2,1)}
+.slide{flex:0 0 100%;height:100%;position:relative}.slide img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;font-weight:700;background:var(--card)}
+.slide.missing img{display:none}.slide.missing .ph{display:flex}.ph small{font-weight:600;color:var(--teal);word-break:break-all}
+.gnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.gnav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:var(--terra);color:var(--navy);font:600 1.1rem Fredoka;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--navy);background:var(--ivory);cursor:pointer}.dots i.on{background:var(--terra);transform:scale(1.2)}
+.gal.single .gnav{display:none}
+@media(max-width:860px){.stage .card{grid-template-columns:1fr}}
+@media(max-width:520px){.tl::before{left:23px}.stage{grid-template-columns:48px 1fr;gap:12px}.badge{width:48px;height:48px;font-size:1.1rem}}
+
+.pcheck{margin:28px 0 0;font:600 .9rem Fredoka;color:var(--teal);text-align:center}.pcheck.bad{color:var(--terra)}
+.box{position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--navy) 94%,transparent);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:zoom-out}
+.box.open{display:flex}.box img{max-width:100%;max-height:85vh;border:4px solid var(--ivory);border-radius:20px;object-fit:contain}.box span{color:var(--stone);font:600 .9rem Fredoka}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.vid{background:var(--card);border:2px solid var(--navy);border-radius:var(--r);overflow:hidden;transition:.25s}.vid:hover{transform:translateY(-5px) rotate(.4deg)}
+.screen{aspect-ratio:16/9;background:var(--navy);display:grid;place-items:center;color:var(--ivory);text-align:center;position:relative;border-bottom:2px solid var(--navy);font-weight:700}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .play{width:64px;height:64px;border-radius:50%;background:var(--terra);display:grid;place-items:center;margin:0 auto 6px;border:3px solid var(--ivory)}
+.vid div.cap{padding:14px 18px}.vid p{margin:2px 0 0;font-size:.92rem}
+/* ===== Milestones M2–M4 ===== */
+.msec{border-top:3px dashed var(--stone)}.tint{background:color-mix(in srgb,var(--stone) 20%,var(--ivory))}
+.mban .chips{margin:16px 0 0}.mban a.chip{text-decoration:none;font-weight:700;transition:.2s}.mban a.chip:hover{background:var(--navy);color:var(--ivory);border-style:solid}
+.hs{margin:40px 0 12px;font-size:1.5rem}
+.tw{overflow-x:auto;margin:14px 0 22px}
+.tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:520px;border:2px solid var(--navy);border-radius:16px;overflow:hidden;background:var(--card);font-size:.95rem}
+.tbl caption{caption-side:top;text-align:left;font:600 1rem Fredoka;padding:0 2px 8px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--stone);border-right:1px solid var(--stone);text-align:center}
+.tbl thead th{background:var(--navy);color:var(--ivory);font:600 .85rem Fredoka}
+.tbl tbody th{background:var(--card);text-align:left;font:600 .9rem Fredoka;white-space:nowrap}
+.tbl td.pre{background:color-mix(in srgb,var(--teal) 22%,var(--ivory));font-weight:700}
+.tbl td.ed{background:var(--ivory);outline:2px dashed var(--terra);outline-offset:-4px;min-width:64px;cursor:text}
+.tbl td.ed:focus{background:#fff;outline-style:solid}
+.key{font-size:.85rem;font-weight:700;display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:5px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--navy);border-radius:16px;padding:10px 14px;cursor:pointer;transition:.2s}
+.chk label:hover{transform:translateX(4px)}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:3px solid var(--navy);border-radius:8px;background:var(--ivory);display:grid;place-items:center;margin:2px 0 0;cursor:pointer}
+.chk input:checked{background:var(--teal)}.chk input:checked::after{content:"✓";color:var(--ivory);font:700 .95rem Fredoka}
+.chk input:checked+span{text-decoration:line-through;text-decoration-color:var(--terra);color:color-mix(in srgb,var(--navy) 65%,var(--stone))}
+.cn{display:block;margin-top:10px;font:600 .9rem Fredoka;color:var(--teal)}.cprog{margin:14px 0 0!important}
+.chg{display:grid;gap:22px}.chb{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--navy);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:6px 6px 0 var(--stone)}
+.chb>div{padding:16px 18px}.chb>div+div{border-left:2px dashed var(--stone)}
+.chb h4{font:600 .8rem Fredoka;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--terra)}.chb>div:nth-child(2) h4{color:var(--navy)}.chb>div:nth-child(3) h4{color:var(--teal)}
+.chb p{margin:0;font-size:.95rem;outline:none;border-radius:8px}.chb p:focus{background:var(--ivory)}
+.tpl{display:inline-block;font:600 .72rem Fredoka;background:var(--stone);border-radius:99px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+@media(max-width:760px){.chb{grid-template-columns:1fr}.chb>div+div{border-left:0;border-top:2px dashed var(--stone)}}
+.gcap{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:var(--ivory);font:600 .85rem Fredoka;padding:6px 12px;z-index:2}
+.gwrap{max-width:560px;margin:10px auto 0}
+.led{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 .8rem Fredoka;text-align:center}
+.led i{width:38px;height:38px;border-radius:50%;background:var(--stone);border:3px solid var(--navy);transition:.15s}
+.led.on i{background:var(--terra);box-shadow:0 0 0 6px color-mix(in srgb,var(--terra) 35%,transparent),0 0 22px 8px var(--terra)}
+.leds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.scale{position:relative;height:30px;background:var(--ivory);border:2px solid var(--navy);border-radius:99px;margin:34px 0 8px}
+.scale .fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:99px;transition:width .08s}
+.scale .tk{position:absolute;top:-6px;bottom:-6px;border-left:3px solid var(--terra)}.scale .tk b{position:absolute;top:-22px;left:-12px;font:600 .75rem Fredoka}
+.warnb{background:var(--terra);color:var(--navy);border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-weight:700;margin:12px 0}
+#ic g[data-info]{cursor:pointer}#ic g[data-info]:hover .bx,#ic g.sel .bx{fill:color-mix(in srgb,var(--teal) 25%,var(--ivory))}#ic path.w{transition:.2s}#ic g.sel path.w{stroke-width:7}
+.ov text,#ic text{font-family:Fredoka,Nunito,sans-serif}.ov a rect{transition:.2s}.ov a:hover rect{transform:translateY(-3px)}
+.pill{display:inline-block;background:var(--navy);color:var(--ivory);border-radius:99px;padding:2px 12px;font:600 .8rem Fredoka;margin:2px 4px 2px 0}
+.pill.t{background:var(--teal)}.pill.o{background:var(--terra);color:var(--navy)}
+.pcheck.sm{margin:10px 0 0;font-size:.85rem}
+footer{background:var(--navy);color:var(--stone);text-align:center;padding:34px 20px;font-size:.95rem}footer b{color:var(--ivory);font-family:Fredoka}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<!-- Reusable SVG: cute vintage radio -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="radio" viewBox="0 0 240 200">
+<path d="M60 54L40 8M180 54L206 14" stroke="#202A35" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="8" r="6" fill="#D47B57" stroke="#202A35" stroke-width="3"/><circle cx="206" cy="14" r="6" fill="#688A84" stroke="#202A35" stroke-width="3"/>
+<path d="M62 54Q120 24 178 54" fill="none" stroke="#202A35" stroke-width="5" stroke-linecap="round"/>
+<rect x="14" y="54" width="212" height="134" rx="36" fill="#D47B57" stroke="#202A35" stroke-width="5"/>
+<rect x="24" y="64" width="192" height="114" rx="28" fill="none" stroke="#FAF7F0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<rect x="34" y="78" width="100" height="86" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/>
+<g fill="#B9B5AA"><circle cx="54" cy="96" r="3.5"/><circle cx="72" cy="96" r="3.5"/><circle cx="90" cy="96" r="3.5"/><circle cx="108" cy="96" r="3.5"/><circle cx="118" cy="96" r="3.5" opacity="0"/><circle cx="54" cy="114" r="3.5"/><circle cx="72" cy="114" r="3.5"/><circle cx="90" cy="114" r="3.5"/><circle cx="108" cy="114" r="3.5"/><circle cx="54" cy="132" r="3.5"/><circle cx="72" cy="132" r="3.5"/><circle cx="90" cy="132" r="3.5"/><circle cx="108" cy="132" r="3.5"/><circle cx="54" cy="150" r="3.5"/><circle cx="72" cy="150" r="3.5"/><circle cx="90" cy="150" r="3.5"/><circle cx="108" cy="150" r="3.5"/></g>
+<circle cx="174" cy="104" r="26" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><circle cx="174" cy="104" r="14" fill="#688A84" stroke="#202A35" stroke-width="3"/><path d="M174 104L182 92" stroke="#FAF7F0" stroke-width="4" stroke-linecap="round"/>
+<circle cx="150" cy="156" r="9" fill="#202A35"/><circle cx="198" cy="156" r="9" fill="#FAF7F0" stroke="#202A35" stroke-width="3"/><circle cx="174" cy="156" r="5" fill="#688A84" stroke="#202A35" stroke-width="2"/>
+<path d="M62 190v6M178 190v6" stroke="#202A35" stroke-width="6" stroke-linecap="round"/>
+</symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0Z" fill="currentColor"/></symbol>
+<symbol id="wv" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12Q25 -4 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<nav><div class="wrap">
+<a class="logo" href="#home"><svg><use href="#radio"/></svg>MW Radio Guide</a>
+<button id="burger" aria-label="Menu">☰ Menu</button>
+<ul id="menu"><li><a href="#home">Home</a></li><li><a href="#overview">Overview</a></li><li><a href="#m1">M1 Tuner</a></li><li><a href="#m2">M2 RF Amp</a></li><li><a href="#m3">M3 Audio</a></li><li><a href="#m4">M4 Meter</a></li></ul>
+</div></nav>
+
+<header id="home" class="hero"><div class="wrap">
+<div>
+<span class="eyebrow">ELEG103 · Medium-Wave Radio · M1–M4</span>
+<h1>Tune Into the <em>Science</em> of Radio.</h1>
+<p class="lead">Wind a coil, pair it with a tuning capacitor, and catch a signal out of thin air. Part B explores the radio's <b>tuner</b> (a resonant LC circuit) and its <b>detector</b> (a diode peak detector) — how a radio picks one station and recovers the sound.</p>
+<div class="chips"><span class="chip">75-turn coil</span><span class="chip">20–280 pF</span><span class="chip">Target: 819 kHz</span></div>
+<a class="btn" href="#overview">Explore the build ↓</a>
+</div>
+<div class="hero-art">
+<svg class="star" style="left:2%;top:0;width:30px;height:30px"><use href="#spark"/></svg><svg class="star" style="right:0;top:30%;width:22px;height:22px"><use href="#spark"/></svg><svg class="star" style="left:8%;bottom:6%;width:26px;height:26px"><use href="#spark"/></svg>
+<svg viewBox="0 0 240 200" style="width:100%;filter:drop-shadow(8px 8px 0 #B9B5AA)"><use href="#radio"/></svg>
+<svg class="sig" viewBox="0 0 120 30" style="position:absolute;left:62%;top:-4%;width:36%;color:#688A84"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 22Q25 4 40 22"/><path d="M30 24Q55 -6 80 24"/><path d="M50 26Q85 -14 118 26"/></g></svg>
+</div></div></header>
+
+<section id="overview"><div class="wrap">
+<span class="eyebrow">The big picture</span><h2>The Full Radio Block Diagram</h2>
+<svg class="wave"><use href="#wv"/></svg>
+<p class="lead">Four milestones build one medium-wave radio. The antenna coil and tuner (M1) pick a station, board 1′ (M2) amplifies and detects it, the LM386 board (M3) drives the speaker, and the signal meter (M4) taps the detector's <b>LEVEL</b> output. Click a block to jump to its milestone.</p>
+<div class="panel reveal" style="margin-top:26px"><svg class="ov" viewBox="0 0 900 280" style="width:100%;display:block" role="img" aria-label="Block diagram: antenna, M1 tank, M2 RF amplifier and detector, M3 LM386 audio amplifier, speaker; M4 signal meter taps LEVEL">
+<g fill="none" stroke="#202A35" stroke-width="3.5" stroke-linecap="round"><path d="M158 75H188M338 75H368M548 75H578M728 75H758"/><path d="M450 112V168" stroke="#D47B57" stroke-dasharray="7 7"/></g>
+<g fill="#202A35"><path d="M188 75l-9-6v12zM368 75l-9-6v12zM578 75l-9-6v12zM758 75l-9-6v12z"/></g><path d="M450 170l-6-10h12z" fill="#D47B57"/>
+<g text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">
+<g><rect x="8" y="40" width="150" height="70" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="3.5"/><text x="83" y="70">Antenna</text><text x="83" y="92" font-size="12" font-weight="400">coil + air</text></g>
+<a href="#m1"><rect x="188" y="40" width="150" height="70" rx="20" fill="#688A84" stroke="#202A35" stroke-width="3.5"/><text x="263" y="70" fill="#FAF7F0">M1 · Tank</text><text x="263" y="92" font-size="12" font-weight="400" fill="#FAF7F0">L + 20–280 pF</text></a>
+<a href="#m2"><rect x="368" y="40" width="180" height="70" rx="20" fill="#D47B57" stroke="#202A35" stroke-width="3.5"/><text x="458" y="66">M2 · RF Amp &amp;</text><text x="458" y="86">Detector</text></a>
+<a href="#m3"><rect x="578" y="40" width="150" height="70" rx="20" fill="#688A84" stroke="#202A35" stroke-width="3.5"/><text x="653" y="66" fill="#FAF7F0">M3 · LM386</text><text x="653" y="86" font-size="12" font-weight="400" fill="#FAF7F0">audio amp, gain 200</text></a>
+<g><rect x="758" y="40" width="134" height="70" rx="20" fill="#FAF7F0" stroke="#202A35" stroke-width="3.5"/><text x="825" y="70">Speaker</text><text x="825" y="92" font-size="12" font-weight="400">8 Ω</text></g>
+<text x="500" y="146" font-size="13" fill="#D47B57" text-anchor="start">LEVEL (detector DC)</text>
+<a href="#m4"><rect x="350" y="172" width="200" height="86" rx="20" fill="#FAF7F0" stroke="#D47B57" stroke-width="4"/><text x="450" y="203">M4 · Signal Meter</text><g stroke="#202A35" stroke-width="2.5"><circle cx="400" cy="233" r="9" fill="#D47B57"/><circle cx="430" cy="233" r="9" fill="#D47B57"/><circle cx="460" cy="233" r="9" fill="#B9B5AA"/><circle cx="490" cy="233" r="9" fill="#B9B5AA"/></g></a></g></svg></div>
+<div class="chips" style="justify-content:center"><span class="chip">M1 Tuner + detector</span><span class="chip">M2 RF gain (3 AA)</span><span class="chip">M3 Audio (4 AA)</span><span class="chip">M4 Meter (6 V from audio board)</span></div>
+</div></section>
+
+<section id="m1" class="msec mban" style="padding:60px 0 0"><div class="wrap">
+<span class="eyebrow">Milestone 1</span><h2>M1 · Tuner &amp; Detector</h2>
+<p class="lead">The tuned LC circuit and the peak detector, with the calculator, simulations, build checklist and our photo diary. Jump to:</p>
+<div class="chips"><a class="chip" href="#components">Components</a><a class="chip" href="#how">How it works</a><a class="chip" href="#steps">Steps</a><a class="chip" href="#sim">Simulation</a><a class="chip" href="#work">Our work</a><a class="chip" href="#m1-challenges">Challenges</a><a class="chip" href="#videos">Videos</a></div>
+</div></section>
+
+<section id="components"><div class="wrap">
+<span class="eyebrow">Parts bin</span><h2>Meet the Components</h2>
+<svg class="wave"><use href="#wv"/></svg>
+<p class="lead">Six small parts make up the whole radio front end.</p><br>
+<div class="grid reveal" id="compGrid"></div>
+<p class="note">Values are the nominal ones from the experiment. Real parts have tolerance, and a hand-wound coil's inductance depends on how it is actually wound — so always compare calculations with your measurements.</p>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<span class="eyebrow">Under the hood</span><h2>How It Works</h2>
+<svg class="wave" style="color:var(--terra)"><use href="#wv"/></svg>
+<p class="lead">Two stages work together: one chooses the station, the other turns it back into something usable.</p><br>
+<div class="two reveal">
+<div class="card"><h3>1 · The Tank Circuit</h3><p>The coil (L) and tuning capacitor (C) form a parallel LC circuit. Energy sloshes between the two at one natural frequency; signals near it are strongly selected, others are rejected. Turning the capacitor changes C, which moves the station.</p><span class="formula">f₀ = 1 / (2π√(LC))</span></div>
+<div class="card"><h3>2 · The Detector</h3><p>The diode lets current through only on positive peaks, charging the capacitor up to the peak. The resistor lets it discharge slowly, so the output follows the signal's <b>envelope</b> — the shape that carries the sound.</p><span class="formula">τ = R·C</span></div>
+</div>
+<div class="flow reveal">
+<div class="node">📡 Radio Signal<small>antenna / source</small></div><span class="arrow">➜</span>
+<div class="node">🎛️ Tuned Circuit<small>coil + capacitor</small></div><span class="arrow">➜</span>
+<div class="node">🔺 Detector<small>diode + RC</small></div><span class="arrow">➜</span>
+<div class="node">🔊 Output<small>recovered envelope</small></div>
+</div></div></section>
+
+<section id="steps"><div class="wrap">
+<span class="eyebrow">Let's build</span><h2>Step by Step</h2>
+<svg class="wave"><use href="#wv"/></svg>
+<p class="lead">Click a step to tick it off and watch the progress bar fill. <b id="pc">0 / 8</b> done.</p><br>
+<div class="prog"><i id="bar"></i></div>
+<div class="steps" id="stepList"></div>
+
+<div class="panel" style="margin-top:44px"><h3>Steps 1–3 Calculator <span class="tag">your values</span></h3>
+<p style="margin:0">Enter your coil's measured dimensions. Wheeler's formula: <b>L(µH) = N²d² / (18d + 40ℓ)</b> with d and ℓ in <i>inches</i> (converted for you from cm).</p>
+<div class="mini">
+<div><label for="N">Turns N</label><input id="N" type="number" value="75" min="1"></div>
+<div><label for="D">Coil diameter d (cm)</label><input id="D" type="number" value="5" step="0.1" min=".1"></div>
+<div><label for="Ln">Winding length ℓ (cm)</label><input id="Ln" type="number" value="6" step="0.1" min=".1"></div></div>
+<p class="note" style="margin-bottom:0">⚠️ d = 5 cm and ℓ = 6 cm are only <b>placeholder example values</b>, not your lab's measurements. Replace them with your PVC pipe and winding.</p>
+<div class="read"><div><b id="Lout">–</b><span>Inductance L (µH)</span></div><div><b id="C819">–</b><span>C needed for 819 kHz (pF)</span></div><div><b id="fmin">–</b><span>Lowest f₀ (at 280 pF)</span></div><div><b id="fmax">–</b><span>Highest f₀ (at 20 pF)</span></div></div>
+<div class="out" id="c819msg"></div></div>
+</div></section>
+
+<section id="sim" class="alt"><div class="wrap">
+<span class="eyebrow">Play time</span><h2>Simulation Lab</h2>
+<svg class="wave" style="color:var(--terra)"><use href="#wv"/></svg>
+<p class="lead">Ideal-component models for learning. Real hardware has coil resistance, stray capacitance, diode drop and loading that shift results, so use these to understand trends, not to replace measurements.</p><br>
+
+<div class="panel" style="color:var(--navy)"><h3>Simulation 1 · Radio Frequency Tuner <span class="tag">ideal LC</span></h3>
+<p style="margin:0">Uses the L from the calculator above. Slide C and watch the dial.</p>
+<div class="sim"><div>
+<svg id="dial" viewBox="0 0 300 190" style="width:100%"></svg></div>
+<div>
+<label for="cap">Capacitance C: <b id="capv"></b></label><input id="cap" type="range" min="20" max="280" step="1" value="150">
+<div class="read"><div><b id="cv">–</b><span>C (pF)</span></div><div><b id="fv">–</b><span>f₀ (kHz)</span></div></div>
+<div class="out" id="tuneMsg"></div>
+<p style="font-size:.9rem;margin-bottom:0"><b>Notice:</b> f₀ ∝ 1/√C — quadrupling C halves the frequency.</p>
+</div></div></div>
+
+<div class="panel" style="color:var(--navy)"><h3>Simulation 2 · Peak Detector <span class="tag">simplified model</span></h3>
+<p style="margin:0">Carrier 819 kHz into a diode, R = 15 kΩ, C = 3.3 nF (τ = RC ≈ 49.5 µs).</p>
+<div class="sim"><div><canvas id="cv2" width="640" height="320"></canvas>
+<div class="legend"><span><i style="background:#688A84"></i>Input</span><span><i style="background:#D47B57"></i>Detector output</span></div></div>
+<div>
+<label for="amp">Input amplitude: <b id="ampv"></b></label><input id="amp" type="range" min="0.2" max="5" step="0.1" value="2">
+<label for="vd">Assumed diode drop: <b id="vdv"></b></label><input id="vd" type="range" min="0" max="0.7" step="0.05" value="0.2">
+<div class="out" id="detMsg"></div>
+<p style="font-size:.9rem">While the input peaks exceed the output, the diode conducts and the capacitor charges. Between peaks the diode is off and the capacitor drains through R. The diode drop is an <i>assumed</i> value (not a measured 1N60P figure), and source resistance is ignored.</p>
+</div></div></div>
+</div></section>
+
+
+<section id="work"><div class="wrap">
+<span class="eyebrow">Lab notebook</span><h2>Our Work Pipeline</h2>
+<svg class="wave"><use href="#wv"/></svg>
+<p class="lead">A look at how we developed and tested our radio experiment, from the first ESP32 test to building our own function generator.</p><br>
+<div class="tl" id="timeline"></div>
+<p id="photoCheck" class="pcheck" role="status">Checking photos…</p>
+</div></section>
+
+<section id="m1-challenges" class="msec"><div class="wrap">
+<span class="eyebrow">M1</span><h2>Challenges &amp; How We Solved Them</h2><svg class="wave"><use href="#wv"/></svg>
+<div class="chg" id="ch-m1"></div></div></section>
+
+<section id="videos"><div class="wrap">
+<span class="eyebrow">Watch &amp; learn</span><h2>Video Tutorials</h2>
+<svg class="wave"><use href="#wv"/></svg>
+<p class="lead">To add a video, paste its YouTube ID into the <code>id</code> field of the <code>VIDEOS</code> list at the top of the script.</p><br>
+<div class="vids reveal" id="vidGrid"></div>
+</div></section>
+
+<section id="m2" class="msec"><div class="wrap">
+<span class="eyebrow">Milestone 2 · LAB3 Part B</span><h2>M2 · RF Amplifier (Board 1′)</h2><svg class="wave"><use href="#wv"/></svg>
+<p class="lead">A station reaches the coil as millivolts or less, but M1's diode needs a few tenths of a volt. Board 1′ amplifies the station first, at its own radio frequency: two common-emitter 2N3904 stages, then a detector. It is built on a breadboard for now; soldering waits for M3.</p>
+<div class="grid reveal" style="margin-top:26px">
+<div class="card"><h3>What's on the board</h3><p>A <b>6-turn link coil</b> wound over M1's coil takes the station off the tank; a <b>1 kΩ pot</b> across it sets how much reaches Q1 (the RF gain control). Q1 and Q2 each have 2 kΩ from the supply to the collector; Q2 drives a <b>1N4148</b> detector with 15 kΩ and 3.3 nF.</p><p><span class="pill">IN</span><span class="pill">OUT (via 1 µF)</span><span class="pill">LEVEL</span><span class="pill">V+ (via 1N5819)</span><span class="pill">GND</span></p><p>Test points: <b>TP1</b> top of M1's tank · <b>TP2</b> Q2's collector · <b>TP3</b> detector output = LEVEL.</p></div>
+<div class="card"><h3>How each stage is biased</h3><p>One resistor R<sub>F</sub> = 100 kΩ from collector to base replaces L05's four. From the rail V<sub>R</sub> through R<sub>C</sub> and R<sub>F</sub>:</p><p><span class="formula">I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β+1))</span></p><p><span class="formula">V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>·I<sub>B</sub></span></p><p>If I<sub>C</sub> grows, V<sub>C</sub> falls and so does the base current: the bias holds itself.</p></div>
+<div class="card"><h3>Layout rules against oscillation</h3><p>Rows of a breadboard couple through a few pF, and under 1 pF from Q2's collector back to Q1's base can make the board oscillate.</p><ul style="margin:6px 0 0;padding-left:20px"><li>Lay out in a line: IN + pot, Q1, Q2, detector + OUT</li><li>≥ 10 rows between Q1's base and Q2's collector</li><li>Short, flat leads; no wire from the output end back past Q1</li><li>GND on one rail, supply (after 1N5819 + 220 Ω) on the other; bridge broken rails</li><li>10 µF (stripe to GND) and 100 nF where the supply enters</li><li>Board ≥ 15 cm from the coil and tuning capacitor</li></ul></div></div>
+<div class="note">Parts: 2× 2N3904 · 1N4148 · 1N5819 · 1 kΩ pot · 3 AA cells · 6 turns hook-up wire · 10 µF, 1 µF, 100 nF, 2× 10 nF, 3.3 nF · 2× 2 kΩ, 2× 100 kΩ · 220 Ω, 15 kΩ · test divider 10 kΩ + 10 Ω (≈ 1 mV per generator volt).</div>
+
+<h3 class="hs">Bias &amp; Gain Calculator <span class="tag">ideal model</span></h3>
+<div class="panel"><p style="margin:0">Per stage, with V<sub>BE</sub> = 0.7 V and V<sub>T</sub> = 25 mV. Defaults are the lab's values (rail 3.9 V = 4.5 V cells − 0.15 V diode − ≈0.45 V across 220 Ω).</p>
+<div class="mini" style="grid-template-columns:repeat(4,1fr)"><div><label for="m2VR">V<sub>R</sub> (V)</label><input id="m2VR" type="number" value="3.9" step="0.05" min="0.8"></div><div><label for="m2RC">R<sub>C</sub> (kΩ)</label><input id="m2RC" type="number" value="2" step="0.1" min="0.1"></div><div><label for="m2RF">R<sub>F</sub> (kΩ)</label><input id="m2RF" type="number" value="100" step="1" min="1"></div><div><label for="m2B">β</label><input id="m2B" type="number" value="100" step="10" min="10"></div></div>
+<div class="read" style="grid-template-columns:repeat(3,1fr)"><div><b id="o_ie">–</b><span>I<sub>E</sub> (mA)</span></div><div><b id="o_ic">–</b><span>I<sub>C</sub> (mA)</span></div><div><b id="o_vc">–</b><span>V<sub>C</sub> (V)</span></div><div><b id="o_gm">–</b><span>g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> (mS)</span></div><div><b id="o_av">–</b><span>gain ceiling −g<sub>m</sub>R<sub>C</sub></span></div><div><b id="o_ok">–</b><span>Region check</span></div></div>
+<p class="note" style="margin-bottom:0">This is a single stage's <i>ceiling</i>. Joined, each stage loads the one before it and R<sub>F</sub> feeds back part of the output, so the real gain is lower. Qucs-S and the bench give the real numbers.</p></div>
+
+<h3 class="hs">Photos</h3><div id="ph-m2" class="gwrap"></div>
+<h3 class="hs">Lab data</h3><div id="t-m2"></div>
+<p class="key"><span><i style="background:color-mix(in srgb,var(--teal) 22%,var(--ivory))"></i>pre-filled (hand or given)</span><span><i style="border:2px dashed var(--terra)"></i>click to type your value, saved in this browser</span></p>
+<h3 class="hs">Build checklist</h3><div id="ck-m2"></div>
+<h3 class="hs">Challenges &amp; How We Solved Them</h3><div class="chg" id="ch-m2"></div>
+</div></section>
+
+<section id="m3" class="msec tint"><div class="wrap">
+<span class="eyebrow">Milestone 3 · LAB4 Part B</span><h2>M3 · Audio Amp &amp; Soldering</h2><svg class="wave"><use href="#wv"/></svg>
+<p class="lead">M2's output is a few hundred millivolts from kilohms: far too weak for a speaker. M3 moves board 1′ to a dot board, unchanged, and adds an audio board built round the LM386, so the radio plays through a speaker on its own cells.</p>
+<div class="grid reveal" style="margin-top:26px">
+<div class="card"><h3>Board 1′ on a dot board</h3><p>Same parts and values as M2, soldered one at a time. Header at one short edge, then the RF gain control, Q1, Q2 and detector in a line with <b>≥ 10 holes</b> between Q1's base and Q2's collector. Supply along one long edge, GND along the other; OUT and LEVEL run back to the header along an edge, away from Q2's collector. Runs on its own <b>3 AA</b> (4.5 V).</p><p><span class="pill">IN</span><span class="pill">OUT</span><span class="pill">LEVEL</span><span class="pill">V+</span><span class="pill">GND</span> 5-pin header</p></div>
+<div class="card"><h3>The LM386 audio board</h3><p>Gain set to <b>200 (46 dB)</b> by a 10 µF across pins 1 and 8. A 10 kΩ and 2.2 nF at the input, and a <b>100 µH RF choke</b> with 47 Ω and 47 nF at the output, keep RF out of the chip and off the speaker leads. Runs on <b>4 AA</b> (6 V) at pin 6. Volume pot, 220 µF and 8 Ω speaker as in LAB4 Part A.</p><div class="tw" style="margin:8px 0 0"><table class="tbl" style="min-width:0"><thead><tr><th>Pin</th><th>Role</th><th>Pin</th><th>Role</th></tr></thead><tbody><tr><td>1</td><td>gain</td><td>8</td><td>gain</td></tr><tr><td>2</td><td>− input</td><td>7</td><td>bypass (10 µF to GND)</td></tr><tr><td>3</td><td>+ input</td><td>6</td><td>supply (4 AA +)</td></tr><tr><td>4</td><td>GND</td><td>5</td><td>output</td></tr></tbody></table></div></div>
+<div class="card"><h3>Joining the boards</h3><p>Two jumper wires: <b>OUT → OUT</b> and <b>GND → GND</b>. The audio board's IN, LEVEL and V+ stay unconnected in M3. Each board keeps its own cells, their holder's leads soldered on.</p><div class="warnb">Soldering: work by an open window, keep the iron in its stand, wash hands after. A good joint is a shiny cone; a dull ball is a cold joint; a blob joining two pads is a bridge.</div></div></div>
+<h3 class="hs">Photos</h3><div id="ph-m3" class="gwrap"></div>
+<h3 class="hs">Lab data</h3><div id="t-m3"></div>
+<p class="key"><span><i style="background:color-mix(in srgb,var(--teal) 22%,var(--ivory))"></i>pre-filled</span><span><i style="border:2px dashed var(--terra)"></i>click to type your value, saved in this browser</span></p>
+<h3 class="hs">Soldering &amp; build checklist</h3><div id="ck-m3"></div>
+<h3 class="hs">Challenges &amp; How We Solved Them</h3><div class="chg" id="ch-m3"></div>
+</div></section>
+
+<section id="m4" class="msec"><div class="wrap">
+<span class="eyebrow">Milestone 4 · LAB5 Part B</span><h2>M4 · Signal Meter</h2><svg class="wave"><use href="#wv"/></svg>
+<p class="lead">LEVEL is the detector's DC. With no station it rests near 1.06 V and a station lifts it (tens of millivolts for a weak one, hundreds for a strong one). M4 shows that rise on four LEDs that climb as you tune into a station.</p>
+<div class="grid reveal" style="margin-top:26px">
+<div class="card"><h3>Smooth → amplify → compare</h3><p>LEVEL is smoothed by <b>100 kΩ + 1 µF (0.1 s)</b> so sound riding on it doesn't flicker the LEDs. An <b>LM358</b> gives gain 11 above a zero:</p><p><span class="formula">v<sub>M</sub> = 11·LEVEL − 10·V<sub>Z</sub></span></p><p>Four <b>LM339</b> comparators pull their outputs low to light an LED from V+ through 1 kΩ when v<sub>M</sub> rises above their tap.</p></div>
+<div class="card"><h3>The zero and the ladder</h3><p>The zero is divided from a <b>red LED's drop</b>, not from the cells: cells fall as they age and every fall would be multiplied by 10 at v<sub>M</sub>. The LED is also the power light.</p><p>Ladder from V+ (6 V): <b>68 k · 39 k · 22 k · 10 k · 10 k</b>, each tap about twice the one below: T1–T4 = 0.40, 0.81, 1.69, 3.26 V.</p></div></div>
+
+<h3 class="hs">Interactive Signal Meter Simulator <span class="tag">ideal model</span></h3>
+<div class="panel"><div class="sim"><div>
+<label for="mLevel">LEVEL: <b id="mLevelv"></b></label><input id="mLevel" type="range" min="0.9" max="1.7" step="0.001" value="1.06">
+<label for="mZero">Zero trimmer V<sub>Z</sub>: <b id="mZerov"></b></label><input id="mZero" type="range" min="0.8491" max="1.4151" step="0.0005" value="1.146">
+<label for="mStr">Station strength (peak rise): <b id="mStrv"></b></label><input id="mStr" type="range" min="0" max="400" step="5" value="300">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="mSweep" type="button">▶ Tune across a station</button><button class="btn" id="mAuto" type="button" style="background:var(--ivory)">Auto-zero (v<sub>M</sub> = 0.2 V)</button></div></div>
+<div><div class="read"><div><b id="mVm">–</b><span>v<sub>M</sub> = 11·LEVEL − 10·V<sub>Z</sub> (V)</span></div><div><b id="mCnt">–</b><span>LEDs lit</span></div></div>
+<div class="scale" id="mScale"><div class="fill" id="mFill"></div></div>
+<div class="leds" id="mLeds"></div></div></div>
+<p class="note" style="margin-bottom:0"><b>Model notes:</b> an LED lights when v<sub>M</sub> exceeds its tap; v<sub>M</sub> is limited to about 0–4.5 V as a rough op-amp swing. It ignores comparator offsets and the 0.1 s smoothing (a sweep moves slowly enough that this barely matters). The rest value 1.06 V and the zero range (0.849–1.415 V) come from the lab sheet.</p></div>
+
+<h3 class="hs">The 3-Board Interconnect <span class="tag">click a board or wire</span></h3>
+<div class="panel"><svg id="ic" viewBox="0 0 720 290" style="width:100%;display:block" role="img" aria-label="Interconnect of board 1', audio board and signal meter">
+<g data-info="Board 1′ runs on its own 3 AA cells (4.5 V). It supplies sound at OUT and the detector's DC at LEVEL. Its V+ joins nothing."><rect class="bx" x="20" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="115" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Board 1′ · 3 AA = 4.5 V</text></g>
+<g data-info="The audio board runs on 4 AA cells (6 V). Its header V+ is linked to its cells and powers the signal meter. Its IN and LEVEL stay unconnected."><rect class="bx" x="265" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="360" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Audio Board · 4 AA = 6 V</text></g>
+<g data-info="The signal meter (M4) takes LEVEL and GND from board 1′ and V+ (6 V) from the audio board. Its IN and OUT stay unconnected."><rect class="bx" x="510" y="40" width="190" height="170" rx="22" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/><text x="605" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#202A35">Signal Meter · 6 V</text></g>
+<g font-size="13" font-weight="600" fill="#202A35"><text x="190" y="84" text-anchor="end">IN</text><text x="190" y="104" text-anchor="end">OUT</text><text x="190" y="124" text-anchor="end">LEVEL</text><text x="190" y="144" text-anchor="end">V+</text><text x="190" y="164" text-anchor="end">GND</text>
+<text x="285" y="104">OUT</text><text x="285" y="164">GND</text><text x="435" y="144" text-anchor="end">V+</text><text x="285" y="84" fill="#B9B5AA">IN</text><text x="285" y="124" fill="#B9B5AA">LEVEL</text>
+<text x="530" y="124">LEVEL</text><text x="530" y="144">V+</text><text x="530" y="164">GND</text><text x="530" y="84" fill="#B9B5AA">IN</text><text x="530" y="104" fill="#B9B5AA">OUT</text></g>
+<g data-info="M3 jumper: board 1′ OUT to the audio board's OUT (the detected sound)."><path class="w" d="M210 100H265" stroke="#688A84" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+<g data-info="GND is common to all three boards."><path class="w" d="M210 160H265" stroke="#202A35" stroke-width="4.5" fill="none" stroke-linecap="round"/><path class="w" d="M210 160H238V240H490V160H510" stroke="#202A35" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g data-info="M4 jumper: board 1′ LEVEL to the meter's LEVEL (the detector's DC, resting near 1.06 V)."><path class="w" d="M210 120H235V16H490V120H510" stroke="#D47B57" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g data-info="The meter's V+ comes from the audio board's header V+ (6 V from its four cells)."><path class="w" d="M455 140H510" stroke="#D47B57" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+<g data-info="WARNING: board 1′'s V+ is never jumpered to anything. It would tie its three cells to the audio board's four."><circle cx="210" cy="140" r="11" fill="#D47B57" stroke="#202A35" stroke-width="3"/><path d="M205 135l10 10M215 135l-10 10" stroke="#202A35" stroke-width="3" stroke-linecap="round"/><rect x="20" y="256" width="250" height="28" rx="14" fill="#D47B57" stroke="#202A35" stroke-width="3"/><text x="145" y="275" text-anchor="middle" font-size="13" font-weight="600" fill="#202A35">⚠ Board 1′ V+: NEVER jumpered</text></g></svg>
+<div class="warnb" style="margin-bottom:0">⚠ Board 1′'s V+ must <b>never</b> be jumpered to the other boards: it would tie its three cells to four.</div>
+<div class="out" id="icInfo">Click a board or a wire to see what it does.</div></div>
+
+<h3 class="hs">Photos</h3><div id="ph-m4" class="gwrap"></div>
+<h3 class="hs">Lab data</h3><div id="t-m4"></div>
+<p class="key"><span><i style="background:color-mix(in srgb,var(--teal) 22%,var(--ivory))"></i>pre-filled (hand values from the lab sheet)</span><span><i style="border:2px dashed var(--terra)"></i>click to type your value, saved in this browser</span></p>
+<h3 class="hs">Build checklist</h3><div id="ck-m4"></div>
+<h3 class="hs">Challenges &amp; How We Solved Them</h3><div class="chg" id="ch-m4"></div>
+</div></section>
+
+<div id="box" class="box" aria-label="Photo viewer"><img id="boxImg" alt=""><span>Click anywhere or press Esc to close</span></div>
+
+<footer><svg width="60" height="50" viewBox="0 0 240 200"><use href="#radio"/></svg><br><b>ELEG103 Medium-Wave Radio</b> — M1 Tuner · M2 RF Amp · M3 Audio · M4 Signal Meter</footer>
+
+<script>
+const LS={get(k){try{return localStorage.getItem("radio26:"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("radio26:"+k,v)}catch(e){}}};
+/* ===== EDIT ME: paste YouTube IDs (e.g. "dQw4w9WgXcQ") ===== */
+const VIDEOS=[
+ {id:"",title:"Coil Winding",desc:"Winding 75 turns on the PVC pipe."},
+ {id:"",title:"Circuit Assembly",desc:"Connecting coil, capacitor and detector."},
+ {id:"",title:"Oscilloscope Measurements",desc:"Probing the signals on the scope."},
+ {id:"",title:"Resonance & Frequency Tuning",desc:"Finding resonance and bandwidth."},
+ {id:"",title:"Peak Detector Operation",desc:"Detector output vs. source amplitude."}];
+/* ===== Content ===== */
+const ic=(b)=>`<svg viewBox="0 0 64 64" fill="none" stroke="#202A35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const COMP=[
+{n:"75-Turn Copper Coil",f:"The inductor (L) of the tank circuit; stores energy in a magnetic field.",s:["N = 75 turns","wound on PVC pipe"],i:ic('<rect x="6" y="22" width="52" height="22" rx="11" fill="#FAF7F0"/><path d="M16 22v22M25 22v22M34 22v22M43 22v22" stroke="#D47B57" stroke-width="4"/>')},
+{n:"Tuning Capacitor",f:"Variable capacitor (C); turning it moves the resonant frequency.",s:["20–280 pF"],i:ic('<path d="M6 32h18M40 32h18"/><path d="M24 14v36M40 14v36" stroke="#688A84" stroke-width="5"/><path d="M16 56L48 10" stroke="#D47B57"/>')},
+{n:"1N60P Diode",f:"Conducts in one direction only, so just the signal peaks charge the detector capacitor.",s:["Germanium-type signal diode"],i:ic('<path d="M4 32h16M44 32h16"/><path d="M20 16v32l24-16z" fill="#D47B57"/><path d="M44 16v32" stroke-width="5"/>')},
+{n:"15 kΩ Resistor",f:"Discharge path for the detector; with C it sets how fast the output decays.",s:["R = 15 kΩ"],i:ic('<path d="M4 32h10l5-12 8 24 8-24 8 24 5-12h12" stroke="#D47B57" stroke-width="4"/>')},
+{n:"3.3 nF Capacitor",f:"Holds the peak voltage in the detector, smoothing the carrier into an envelope.",s:["C = 3.3 nF","τ = RC ≈ 49.5 µs"],i:ic('<path d="M6 32h20M38 32h20"/><path d="M26 14v36M38 14v36" stroke="#688A84" stroke-width="5"/>')},
+{n:"Five-Turn Test Loop",f:"A small loop that couples a test signal into the coil for resonance measurements.",s:["5 turns"],i:ic('<circle cx="32" cy="32" r="22" stroke="#D47B57" stroke-width="4"/><circle cx="32" cy="32" r="15" stroke="#688A84" stroke-width="4"/><circle cx="32" cy="32" r="8"/>')}];
+const STEPS=[
+["Calculate the coil inductance","Use Wheeler's formula with your coil's diameter and length.","Calculator below"],
+["Calculate the capacitance for 819 kHz","Rearrange: C = 1 / ((2πf)² L).","Calculator below"],
+["Calculate the frequency range","Evaluate f₀ at 20 pF and at 280 pF.","Calculator below"],
+["Wind the 75-turn coil","Wind neatly around the PVC pipe and secure the ends.","Hands-on"],
+["Connect the tuning capacitor","Connect it across the coil to form the tank circuit.","Hands-on"],
+["Build the peak detector","Diode in series, then 15 kΩ resistor and 3.3 nF capacitor in parallel to ground.","Hands-on"],
+["Measure resonance and bandwidth","Use the test loop and oscilloscope to find the peak response and its width.","Measurement"],
+["Test the detector output","Vary the source amplitude and record the output.","Measurement"]];
+const sico=[ '<circle cx="32" cy="32" r="20" stroke-dasharray="3 6"/><path d="M20 38l12-18 12 18z"/>','<path d="M14 18h36M14 32h36M14 46h22"/>','<path d="M6 40Q20 6 32 32T58 24"/>','<rect x="6" y="22" width="52" height="22" rx="11"/><path d="M18 22v22M30 22v22M42 22v22"/>','<path d="M22 14v36M40 14v36M6 32h16M40 32h18"/>','<path d="M6 32h14M20 18v28l20-14zM44 18v28M44 32h14"/>','<path d="M4 32q8-22 14 0t14 0 14 0 14 0"/>','<path d="M8 50V30M24 50V18M40 50V36M56 50V10"/>'];
+/* ===== Render ===== */
+const $=id=>document.getElementById(id);
+
+/* ===== Our Work Pipeline: photos from the local images folder ===== */
+/* ===== M1 PHOTO FOLDER =====
+   Relative path: put your M1 photos in "images/m1" next to index.html (works locally and on GitHub Pages). */
+const IMAGE_FOLDER = "images/m1/";
+const IMG = name => IMAGE_FOLDER + name;
+const PIPELINE = [
+ {n:"01",title:"Getting the ESP32 Working",tag:"Board check",text:"We started by testing the ESP32 with a simple LED circuit to make sure the board was functioning correctly and that we could control its output.",images:[IMG("led-working.jpg")]},
+ {n:"02",title:"Testing Our Homemade Coils",tag:"First attempt",text:"We experimented with our homemade 5-turn test loop and 75-turn coil. Their inductance was too small for our intended application, so they did not produce the expected results.",images:[IMG("homemade-5turns-coil.jpg"),IMG("homemade-75turns-coil.jpg")]},
+ {n:"03",title:"Exploring an Old Radio",tag:"A successful alternative",ok:true,text:"We opened an old radio, explored its internal components, and removed its coils. After testing these coils in our circuit, we obtained successful results.",images:[IMG("old-radio.jpg"),IMG("old-radio-coils.jpg")]},
+ {n:"04",title:"Building the XR2206 Function Generator",tag:"Test signal generation",text:"We also built our own function generator using the XR2206 IC to generate test signals for experimenting with and testing our radio circuit.",images:[IMG("xr2206-generator.jpg"),IMG("theCircuit.jpg")]}
+];
+const camIco = '<svg viewBox="0 0 70 58" fill="none" stroke="#202A35" stroke-width="3.5"><rect x="4" y="12" width="62" height="42" rx="10" fill="#FAF7F0"/><circle cx="35" cy="33" r="12" fill="#D47B57"/><circle cx="35" cy="33" r="5" fill="#FAF7F0"/></svg>';
+function photoStatus(){const all=[...document.querySelectorAll('#timeline .slide img')],ok=all.filter(i=>i.dataset.state==='ok').length,bad=all.filter(i=>i.dataset.state==='bad').map(i=>decodeURIComponent(i.src.split('/').pop()));
+ const el=$('photoCheck');el.className='pcheck'+(bad.length?' bad':'');el.textContent=bad.length?`Photos loaded: ${ok} of ${all.length} · Not found: ${bad.join(', ')}`:`📷 Photos loaded: ${ok} of ${all.length}`;console.log('[Our Work photos]',ok+'/'+all.length,bad.length?'missing: '+bad.join(', '):'all found')}
+function openBox(im){$('boxImg').src=im.src;$('box').classList.add('open')}
+$('box').onclick=()=>$('box').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')$('box').classList.remove('open')});
+function renderPipeline(){
+ $('timeline').innerHTML = PIPELINE.map(st => `<article class="stage reveal"><div class="badge">${st.n}</div><div class="card"><div><div class="lab">Stage ${st.n}</div><h3>${st.title}</h3><span class="result${st.ok?' ok':''}">${st.tag}</span><p>${st.text}</p></div><div class="gal${st.images.length<2?' single':''}" data-i="0"><div class="vp"><div class="track">${st.images.map((src,j)=>`<div class="slide"><img src="${src}" alt="${st.title} — photo ${j+1}"><div class="ph">${camIco}<span>Photo not found</span><small>${src}</small></div></div>`).join('')}</div></div><div class="gnav"><button type="button" data-d="-1" aria-label="Previous photo">‹</button><div class="dots">${st.images.map((_,j)=>`<i data-j="${j}"></i>`).join('')}</div><button type="button" data-d="1" aria-label="Next photo">›</button></div></div></div></article>`).join('');
+ document.querySelectorAll('#timeline .slide img').forEach(im=>{const bad=()=>{im.parentElement.classList.add('missing');im.dataset.state='bad';photoStatus()},good=()=>{im.dataset.state='ok';photoStatus()};im.addEventListener('error',bad);im.addEventListener('load',good);if(im.complete)(im.naturalWidth?good:bad)();im.addEventListener('click',()=>openBox(im))});
+ document.querySelectorAll('#timeline .gal').forEach(g=>{const tr=g.querySelector('.track'),dots=[...g.querySelectorAll('.dots i')],n=dots.length;const go=i=>{i=(i+n)%n;g.dataset.i=i;tr.style.transform=`translateX(${-100*i}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))};g.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+g.dataset.i + +b.dataset.d));dots.forEach(d=>d.onclick=()=>go(+d.dataset.j));go(0)});
+}
+
+renderPipeline();
+$('compGrid').innerHTML=COMP.map(c=>`<article class="card"><div class="ico">${c.i}</div><h3>${c.n}</h3><p>${c.f}</p>${c.s.map(s=>`<span class="spec">${s}</span>`).join('')}</article>`).join('');
+$('stepList').innerHTML=STEPS.map((s,i)=>`<div class="step reveal" tabindex="0" role="checkbox" aria-checked="false"><div class="num"><span>${i+1}</span></div><div><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></div><svg viewBox="0 0 64 64" fill="none" stroke="#202A35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${sico[i]}</svg></div>`).join('');
+function upd(){const n=document.querySelectorAll('.step.done').length;$('bar').style.width=n/8*100+'%';$('pc').textContent=n+' / 8'}
+document.querySelectorAll('.step').forEach((s,si)=>{if(LS.get('m1step'+si)==='1'){s.classList.add('done');s.setAttribute('aria-checked','true')}const t=()=>{s.classList.toggle('done');LS.set('m1step'+si,s.classList.contains('done')?'1':'0');s.setAttribute('aria-checked',s.classList.contains('done'));upd()};s.onclick=t;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+$('vidGrid').innerHTML=VIDEOS.map((v,i)=>`<div class="vid"><div class="screen">${v.id?`<iframe src="https://www.youtube.com/embed/${v.id}" loading="lazy" allowfullscreen title="${v.title}"></iframe>`:`<div><div class="play">▶</div>Video ${i+1} coming soon</div>`}</div><div class="cap"><h3>${v.title}</h3><p>${v.desc}</p></div></div>`).join('');
+/* nav */
+$('burger').onclick=()=>$('menu').classList.toggle('open');
+$('menu').onclick=e=>{if(e.target.tagName==='A')$('menu').classList.remove('open')};
+const links=[...document.querySelectorAll('#menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const M1=['m1','components','how','steps','sim','work','m1-challenges','videos'],id=M1.includes(e.target.id)?'m1':e.target.id;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header,section').forEach(s=>so.observe(s));
+/* ===== Physics ===== */
+const fmt=(f)=>f>=1e6?(f/1e6).toFixed(3)+' MHz':(f/1e3).toFixed(1)+' kHz';
+const f0=(L,C)=>1/(2*Math.PI*Math.sqrt(L*C));          // L in H, C in F
+let L=0; // henries
+function wheeler(){const N=+$('N').value,d=+$('D').value/2.54,l=+$('Ln').value/2.54;
+ return 1e-6*(N*N*d*d)/(18*d+40*l)}
+function calc(){L=wheeler();const w=2*Math.PI*819e3,C=1/(w*w*L);
+ $('Lout').textContent=(L*1e6).toFixed(1);$('C819').textContent=(C*1e12).toFixed(1);
+ $('fmin').textContent=fmt(f0(L,280e-12));$('fmax').textContent=fmt(f0(L,20e-12));
+ const ok=C>=20e-12&&C<=280e-12;
+ $('c819msg').textContent=ok?`✅ 819 kHz is reachable: set the capacitor to about ${(C*1e12).toFixed(0)} pF.`:`⚠️ With this L, 819 kHz needs ${(C*1e12).toFixed(0)} pF — outside the 20–280 pF range.`;
+ sim1()}
+['N','D','Ln'].forEach(i=>$(i).oninput=calc);
+/* dial */
+const cx=150,cy=165,R=130,a0=-160,a1=-20;
+const pt=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+function sim1(){const C=+$('cap').value*1e-12,f=f0(L,C),fa=f0(L,280e-12),fb=f0(L,20e-12);
+ const t=(Math.log(fb)-Math.log(f))/(Math.log(fb)-Math.log(fa)); // log scale: low C at left
+ const ang=a1-(a1-a0)*t, nd=pt(ang,R-14);
+ let s=`<path d="M${pt(a0,R).join(' ')}A${R} ${R} 0 0 1 ${pt(a1,R).join(' ')}L${cx+R} ${cy}H${cx-R}Z" fill="#FAF7F0" stroke="#202A35" stroke-width="4"/>`;
+ for(let i=0;i<=20;i++){const a=a0+(a1-a0)*i/20,[x1,y1]=pt(a,R-4),[x2,y2]=pt(a,R-(i%5?14:24));s+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#202A35" stroke-width="${i%5?2:3.5}" stroke-linecap="round"/>`}
+ const lab=(a,txt)=>{const [x,y]=pt(a,R-40);return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#688A84">${txt}</text>`};
+ s+=lab(a0+8,(fb/1e3).toFixed(0))+lab(-90,'kHz')+lab(a1-8,(fa/1e3).toFixed(0));
+ s+=`<path d="M${cx} ${cy}L${nd[0]} ${nd[1]}" stroke="#D47B57" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="14" fill="#688A84" stroke="#202A35" stroke-width="4"/>`;
+ s+=`<text x="${cx}" y="${cy-48}" text-anchor="middle" font-family="Fredoka" font-size="26" fill="#202A35">${fmt(f)}</text>`;
+ s+=`<rect x="20" y="172" width="260" height="14" rx="7" fill="#B9B5AA" opacity=".0"/>`;
+ $('dial').innerHTML=s;
+ $('capv').textContent=$('cap').value+' pF';$('cv').textContent=$('cap').value;$('fv').textContent=(f/1e3).toFixed(1);
+ const d=Math.abs(f-819e3);
+ $('tuneMsg').textContent=d<8e3?'🎯 Locked onto 819 kHz!':(f>819e3?'Frequency above 819 kHz — add capacitance.':'Frequency below 819 kHz — reduce capacitance.');
+}
+$('cap').oninput=sim1;
+/* peak detector */
+function sim2(){const A=+$('amp').value,Vd=+$('vd').value;$('ampv').textContent=A.toFixed(1)+' V';$('vdv').textContent=Vd.toFixed(2)+' V';
+ const c=$('cv2'),g=c.getContext('2d'),W=c.width,H=c.height,mid=H/2,T=30e-6,dt=T/W/2,fc=819e3,tau=15e3*3.3e-9;
+ const Vmax=5.5,y=v=>mid-v/Vmax*(H/2-14);
+ g.clearRect(0,0,W,H);g.strokeStyle='#B9B5AA';g.lineWidth=1;g.setLineDash([4,6]);g.beginPath();g.moveTo(0,mid);g.lineTo(W,mid);g.stroke();g.setLineDash([]);
+ g.fillStyle='#202A35';g.font='12px Nunito';g.fillText('+'+Vmax.toFixed(1)+' V',4,14);g.fillText('0 V',4,mid-4);g.fillText('time: 0 → 30 µs',W-110,H-6);
+ let vo=0,pi=[],po=[];
+ for(let k=0;k<=2*W;k++){const t=k*dt,vi=A*Math.sin(2*Math.PI*fc*t);
+  if(vi-Vd>vo)vo=vi-Vd;else vo*=Math.exp(-dt/tau);
+  if(k%2==0){pi.push([k/2,y(vi)]);po.push([k/2,y(vo)])}}
+ const draw=(p,col,w)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.stroke()};
+ draw(pi,'#688A84',2);draw(po,'#D47B57',4);
+ const pk=Math.max(0,A-Vd);
+ $('detMsg').textContent=`Input peak ${A.toFixed(1)} V → output settles near ${pk.toFixed(2)} V (peak − diode drop).`;}
+$('amp').oninput=sim2;$('vd').oninput=sim2;
+/* ===== Milestones M2–M4: content & tools ===== */
+/* EDIT ME: photo files. Put them in images/m2, images/m3, images/m4 (same folder as index.html). */
+const PHOTOS={
+ m2:{dir:"images/m2/",files:[["breadboard.jpg","Board 1′ on the breadboard"],["oscilloscope.jpg","TP2 on the oscilloscope"],["link-coil.jpg","The six-turn link coil on M1's coil"]]},
+ m3:{dir:"images/m3/",files:[["board1-soldered.jpg","Soldered board 1′"],["lm386-audio-board.jpg","The LM386 audio board"],["speaker-setup.jpg","The speaker setup"]]},
+ m4:{dir:"images/m4/",files:[["signal-meter-soldered.jpg","The soldered LM358/LM339 signal meter"],["three-board-wiring.jpg","The 3-board wiring"],["lit-leds.jpg","The LEDs lit"]]}};
+function gallery(host,cfg){
+ host.innerHTML=`<div class="gal${cfg.files.length<2?' single':''}" data-i="0"><div class="vp"><div class="track">${cfg.files.map(f=>`<div class="slide"><img src="${cfg.dir+f[0]}" alt="${f[1]}"><div class="ph">${camIco}<span>Add your experiment photo here</span><small>${cfg.dir+f[0]}</small></div><span class="gcap">${f[1]}</span></div>`).join('')}</div></div><div class="gnav"><button type="button" data-d="-1" aria-label="Previous photo">‹</button><div class="dots">${cfg.files.map((_,j)=>`<i data-j="${j}"></i>`).join('')}</div><button type="button" data-d="1" aria-label="Next photo">›</button></div></div><p class="pcheck sm" role="status">Checking photos…</p>`;
+ const g=host.querySelector('.gal'),tr=g.querySelector('.track'),dots=[...g.querySelectorAll('.dots i')],n=dots.length,st=host.querySelector('.pcheck');
+ const go=i=>{i=(i+n)%n;g.dataset.i=i;tr.style.transform=`translateX(${-100*i}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+ g.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+g.dataset.i+ +b.dataset.d));dots.forEach(d=>d.onclick=()=>go(+d.dataset.j));go(0);
+ const imgs=[...g.querySelectorAll('img')],upd=()=>{const ok=imgs.filter(i=>i.dataset.s==='ok').length,bad=imgs.filter(i=>i.dataset.s==='bad').length;st.textContent=ok+bad<n?'Checking photos…':`📷 Photos loaded: ${ok} of ${n}`+(bad?' · missing ones show a placeholder':'');st.className='pcheck sm'+(bad?' bad':'')};
+ imgs.forEach(im=>{const bad=()=>{im.parentElement.classList.add('missing');im.dataset.s='bad';upd()},good=()=>{im.dataset.s='ok';upd()};im.addEventListener('error',bad);im.addEventListener('load',good);if(im.complete)(im.naturalWidth?good:bad)();im.addEventListener('click',()=>openBox(im))});
+}
+Object.entries(PHOTOS).forEach(([k,c])=>gallery($('ph-'+k),c));
+/* tables: string = pre-filled, {e:"x"} = editable with default, null = editable empty */
+function table(host,id,cap,cols,rows){
+ host.innerHTML=`<div class="tw"><table class="tbl"><caption>${cap}</caption><thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,j)=>typeof c==='string'?`<td class="pre">${c}</td>`:`<td class="ed" contenteditable="true" data-k="t:${id}:${i}:${j}">${(c&&c.e)||''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const E=null,e=v=>({e:v});
+function m2calc(VR,RC,RF,B){const VBE=.7,VT=.025,IE=(VR-VBE)/(RC+RF/(B+1)),IB=IE/(B+1),IC=B*IB,gm=IC/VT;return{IE,IC,VC:VBE+RF*IB,gm,A:-gm*RC}}
+const h2=m2calc(3.9,2e3,100e3,100);
+const stage=[["531 kHz","1 MHz","1.6 MHz"],[0.2,0.3,0.4,0.5,0.8,1]];
+const inUV=g=>Math.round(g*1e6*10/(1e4+10));
+const tm2=$('t-m2');tm2.innerHTML='<div id="t-m2-4"></div><div id="t-m2-5"></div><div id="t-m2-6"></div><div id="t-m2-7"></div>';
+table($('t-m2-4'),'m2-4','Table 4 · M2’s operating point (hand: β = 100, V<sub>BE</sub> = 0.7 V, rail 3.9 V)',['Supply current (mA)','Rail (V)','V<sub>C1</sub> (V)','V<sub>C2</sub>, TP2 (V)','TP3 at rest (V)'],[['Hand','—','3.9',h2.VC.toFixed(2),h2.VC.toFixed(2),'—'],['Qucs-S',E,E,E,E,E],['Measured',e('2.18'),e('4.08'),e('1.3'),e('1.3'),E]]);
+table($('t-m2-5'),'m2-5','Table 5 · Gain from IN to TP2 (Qucs-S ac simulation; measured with the generator at 0.3 V)',stage[0],[['Qucs-S',E,E,E],['Measured',E,E,E]]);
+table($('t-m2-6'),'m2-6','Table 6 · The detector at 1 MHz: TP2’s amplitude and TP3’s rise above rest',['Generator (V)','IN (µV)','TP2’s amplitude (mV)','TP3’s rise (mV)'],stage[1].map(g=>['Setting '+g+' V',String(g),String(inUV(g)),E,E]));
+table($('t-m2-7'),'m2-7','Table 7 · M1 and M2 on the test loop, generator at 0.1 V',['Tuned to (kHz)','Loop’s distance for a 20 mV rise (cm)','Potentiometer’s setting'],[['M1 alone',E,E,E],['M1 + M2',E,E,E]]);
+const t3=$('t-m3');t3.innerHTML='<div id="t-m3-4"></div><div id="t-m3-5"></div><div id="t-m3-6"></div>';
+table($('t-m3-4'),'m3-4','Table 4 · Board 1′ soldered, beside M2 on the breadboard',['Supply current (mA)','Rail (V)','V<sub>C1</sub> (V)','V<sub>C2</sub>, TP2 (V)','LEVEL at rest (V)'],[['M2, on the breadboard',e('2.18'),e('4.08'),e('1.3'),e('1.3'),E],['M3, soldered',E,E,E,E,E]]);
+table($('t-m3-5'),'m3-5','Table 5 · The audio board’s gain at 1 kHz, through the test divider (LM386: gain 200 = 46 dB from pin 2; 50 kΩ input resistance)',['Generator (V)','At the board (mV)','Speaker (V)','Gain','Gain (dB)'],[['Hand','1',E,E,E,E],['Measured','1',E,E,E,E]]);
+table($('t-m3-6'),'m3-6','Table 6 · Stations heard by a window',['Tuning capacitor’s setting','What you heard','Volume control’s setting'],[['Station 1',E,E,E],['Station 2',E,E,E],['Station 3',E,E,E]]);
+const T=[10,20,42,81].map(c=>6*c/149);
+const t4=$('t-m4');t4.innerHTML='<div id="t-m4-4"></div><div id="t-m4-5"></div><div id="t-m4-6"></div>';
+table($('t-m4-4'),'m4-4','Table 4 · The meter at rest',['Red LED (V)','V<sub>Z</sub> lowest (V)','V<sub>Z</sub> highest (V)','T<sub>1</sub> (V)','T<sub>2</sub> (V)','T<sub>3</sub> (V)','T<sub>4</sub> (V)'],[['Hand','1.8','0.8491','1.4151','0.4027','0.8054','1.6913','3.2617'].slice(0,8),['Measured',E,E,E,E,E,E,E]]);
+table($('t-m4-5'),'m4-5','Table 5 · The rise of LEVEL that lights each LED, from the stand-in',['LED 1 (mV)','LED 2 (mV)','LED 3 (mV)','LED 4 (mV)'],[['Hand','18.43','55.03','135.57','278.34'],['Measured',E,E,E,E]]);
+table($('t-m4-6'),'m4-6','Table 6 · Stations on the meter',['Tuning capacitor’s setting','LEDs lit','LEVEL (V)','What you heard'],[['Station 1',E,E,E,E],['Station 2',E,E,E,E],['Station 3',E,E,E,E]]);
+$('t-m4-6').insertAdjacentHTML('beforeend','<p class="chb" style="display:block;padding:12px 16px;margin-top:-8px"><b>The coil’s direction that lights the most LEDs:</b> <span class="ed" contenteditable="true" data-k="m4-dir" style="outline:2px dashed var(--terra);padding:2px 10px;border-radius:8px;display:inline-block;min-width:140px"></span></p>');
+/* checklists */
+function checklist(host,key,items){
+ host.innerHTML=`<ul class="chk">${items.map((t,i)=>`<li><label><input type="checkbox" data-k="c:${key}:${i}"><span>${t}</span></label></li>`).join('')}</ul><div class="prog cprog"><i></i></div><small class="cn"></small>`;
+ const bx=[...host.querySelectorAll('input')],up=()=>{const n=bx.filter(b=>b.checked).length;host.querySelector('.prog i').style.width=n/bx.length*100+'%';host.querySelector('.cn').textContent=n+' of '+bx.length+' done · saved in this browser'};
+ bx.forEach(b=>{b.checked=LS.get(b.dataset.k)==='1';b.onchange=()=>{LS.set(b.dataset.k,b.checked?'1':'0');up()}});up();
+}
+checklist($('ck-m2'),'m2',["Predict each stage’s bias by hand (β = 100, V<sub>BE</sub> = 0.7 V, rail 3.9 V)","Simulate in Qucs-S: dc operating point and ac from 300 kHz to 3 MHz","Lay out in a line: IN + pot, Q1, Q2, detector + OUT, ≥ 10 rows between Q1’s base and Q2’s collector","Check every part against the circuit; continuity test: V+ must not reach GND","Mark V+ and check the cells’ polarity (the 1N5819 blocks a reversed supply)","Wind the 6-turn link over the grounded end of M1’s coil, same direction; twist its ends to IN and GND","Measure the operating point (Table 4)","No oscillation: generator off, sweep the pot, TP2 stays flat","Gain at 531 kHz, 1 MHz and 1.6 MHz (Table 5)","Detector at 1 MHz for six generator levels (Table 6)","RF gain control: turn down until TP2’s peaks are round again","On M1’s tank with the test loop, board ≥ 15 cm from the coil (Table 7)","Optional: listen for a station by a window"]);
+checklist($('ck-m3'),'m3',["Plan board 1′ on paper: header at a short edge, ≥ 10 holes between Q1’s base and Q2’s collector, OUT/LEVEL back along an edge","Solder board 1′ part by part from the breadboard, with M2’s values","Solder the header, the cell holder’s leads (V+, GND) and M1’s link (IN, GND)","Inspect joints against the light: shiny cones, no bridges, no cold joints","Solder the audio board: 8-pin socket first (not the chip), then the parts, header, and the 4-cell holder (red → pin 6, black → GND)","Electrolytic stripes: 10 µF on pins 1–8 with its stripe on pin 8; pin 7’s 10 µF stripe to GND; 220 µF stripe towards the speaker","Continuity: V+ must not reach GND on board 1′, nor pin 6 reach pin 4 on the audio board; check cell polarity","Press the LM386 into its socket, notch at pin 1","Measure board 1′ soldered (Table 4)","No oscillation, board ≥ 15 cm from the tank (TP2 flat at every pot setting)","Audio board’s gain on its own (Table 5)","Join OUT → OUT and GND → GND; bench test with the test loop (faint hiss only)","Tune by a window and record what you hear (Table 6)"]);
+checklist($('ck-m4'),'m4',["Work the meter’s numbers by hand (Tables 4 and 5)","Solder the meter on a dot board: header, sockets (not the chips), parts, a 0.1 µF across each socket’s supply pins","Link the audio board’s header V+ to its cells’ red lead with a short wire","Continuity: V+ must not reach GND, then press the chips in, notches at pin 1","On its own with the LEVEL stand-in: red LED’s drop, V<sub>Z</sub> range and the four taps (Table 4)","Set v<sub>M</sub> to 0.2 V at rest, raise the stand-in and note where each LED lights (Table 5)","Join the three boards; board 1′ V+ goes to nothing; board 1′ ≥ 15 cm from the tank","Tune between stations and set the zero so the lowest LED has just gone out","Tune across the band and fill Table 6; turn the coil to find the best direction"]);
+/* challenges */
+function challenges(host,key,items){host.innerHTML=items.map((c,i)=>`<article><h3>${i+1}. ${c.t}${c.tpl?'<span class="tpl">starter template: edit it</span>':''}</h3><div class="chb"><div><h4>Problem</h4><p contenteditable="true" data-k="x:${key}:${i}:p">${c.p}</p></div><div><h4>Root cause</h4><p contenteditable="true" data-k="x:${key}:${i}:c">${c.c}</p></div><div><h4>Solution</h4><p contenteditable="true" data-k="x:${key}:${i}:s">${c.s}</p></div></div></article>`).join('')}
+challenges($('ch-m1'),'m1',[{t:'The homemade coils didn’t work',p:'We tried our 75-turn coil and the 5-turn test loop, but they did not produce the expected results.',c:'Their inductance was too small for our intended application.',s:'We opened an old radio, removed its coils and tested them in our circuit. This time the results were successful!'}]);
+challenges($('ch-m2'),'m2',[{tpl:1,t:'Parasitic oscillation on the breadboard',p:'With the generator off, TP2 shows a steady sine of a volt or more at a few MHz or above.',c:'A fraction of a picofarad between neighbouring rows or wires feeds Q2’s collector back to Q1’s base, and the high-gain stages oscillate.',s:'Lay the board out in a line, ≥ 10 rows between Q1’s base and Q2’s collector, short flat leads, no wire from the output end back past Q1; turn the RF gain pot down.'},{tpl:1,t:'The whole radio oscillates on the tank',p:'A sine of a volt or so that the tuning capacitor moves appears at TP2.',c:'Coupling of a fraction of a picofarad between the board and the top of the tank.',s:'Move the board ≥ 15 cm from the coil and capacitor, TP2/detector end farthest, or turn the pot down.'},{tpl:1,t:'The board draws no current',p:'Powered up, nothing happens.',c:'The cells may be in backwards; the 1N5819 blocks a reversed supply.',s:'Mark V+, check the cells’ polarity, and continuity-test that V+ does not reach GND.'}]);
+challenges($('ch-m3'),'m3',[{tpl:1,t:'Layout spacing after soldering',p:'The soldered board oscillates or behaves differently from the breadboard.',c:'Leads and traces too close or long: Q2’s collector too near Q1’s base, or OUT/LEVEL running past Q2.',s:'Keep ≥ 10 holes between Q1’s base and Q2’s collector, run OUT and LEVEL back along an edge, and keep the board ≥ 15 cm from the tank.'},{tpl:1,t:'Cold joints and bridges',p:'A joint is dull, or two pads are joined.',c:'Not enough heat or too much solder.',s:'Inspect against the light: shiny cones only; reheat dull balls and remove bridges. Continuity-test V+/GND and pin 6/pin 4 before powering.'},{tpl:1,t:'A whistle that changes as you tune',p:'The speaker whistles while the tuning capacitor moves.',c:'The radio oscillates through the speaker’s leads near the antenna.',s:'Move the speaker and its leads away from the tank, or turn the RF gain control down.'}]);
+challenges($('ch-m4'),'m4',[{tpl:1,t:'Zeroing the signal meter',p:'LEDs light with no station, or none light on a station.',c:'The zero sets where v<sub>M</sub> sits relative to the taps; any drift is multiplied by 10.',s:'Divide the zero from the red LED’s drop (not the cells), and tune between stations until the lowest LED has just gone out.'},{tpl:1,t:'LEDs flicker with the sound',p:'The LEDs jitter in time with the audio.',c:'The sound rides on LEVEL.',s:'Smooth LEVEL with 100 kΩ + 1 µF (0.1 s) before the LM358.'},{tpl:1,t:'Three boards, two battery packs',p:'Risk of tying 3 AA cells to 4.',c:'Board 1′ (4.5 V) and the audio board (6 V) have separate cells.',s:'Board 1′’s V+ is never jumpered; the meter takes V+ from the audio board and only LEVEL and GND from board 1′.'}]);
+/* M2 calculator */
+function m2ui(){const VR=+$('m2VR').value,RC=+$('m2RC').value*1e3,RF=+$('m2RF').value*1e3,B=+$('m2B').value,r=m2calc(VR,RC,RF,B),ok=r.IE>0&&isFinite(r.IE);
+ $('o_ie').textContent=ok?(r.IE*1e3).toFixed(3):'–';$('o_ic').textContent=ok?(r.IC*1e3).toFixed(3):'–';$('o_vc').textContent=ok?r.VC.toFixed(2):'–';$('o_gm').textContent=ok?(r.gm*1e3).toFixed(1):'–';$('o_av').textContent=ok?r.A.toFixed(1):'–';
+ $('o_ok').textContent=!ok?'no bias':(r.VC>0.7?'active ✓':'saturated ✗')}
+['m2VR','m2RC','m2RF','m2B'].forEach(i=>$(i).oninput=m2ui);m2ui();
+/* M4 simulator */
+(function(){const vm=(L,Z)=>Math.max(0,Math.min(4.5,11*L-10*Z));
+ $('mLeds').innerHTML=T.map((t,i)=>`<div class="led" data-k="${i}"><i></i>LED ${i+1}<br><small>&gt; T${i+1} = ${t.toFixed(2)} V</small></div>`).join('');
+ T.forEach((t,i)=>{$('mScale').insertAdjacentHTML('beforeend',`<div class="tk" style="left:${t/4.5*100}%"><b>T${i+1}</b></div>`)});
+ const leds=[...document.querySelectorAll('#mLeds .led')];
+ function ui(){const L=+$('mLevel').value,Z=+$('mZero').value,v=vm(L,Z);$('mLevelv').textContent=L.toFixed(3)+' V';$('mZerov').textContent=Z.toFixed(3)+' V';$('mStrv').textContent=$('mStr').value+' mV';
+  $('mVm').textContent=v.toFixed(2);$('mFill').style.width=v/4.5*100+'%';let n=0;leds.forEach((l,i)=>{const on=v>T[i];l.classList.toggle('on',on);n+=on});$('mCnt').textContent=n+' of 4'}
+ ['mLevel','mZero','mStr'].forEach(i=>$(i).oninput=ui);
+ $('mAuto').onclick=()=>{const L=+$('mLevel').value;$('mZero').value=Math.max(.8491,Math.min(1.4151,(11*L-.2)/10));ui()};
+ let busy=false;$('mSweep').onclick=()=>{if(busy)return;busy=true;const base=+$('mLevel').value,A=$('mStr').value/1e3,t0=performance.now(),D=3500;
+  (function f(now){const t=Math.min(1,(now-t0)/D);$('mLevel').value=base+A*Math.exp(-Math.pow((t-.5)/.17,2));ui();if(t<1)requestAnimationFrame(f);else{$('mLevel').value=base;ui();busy=false}})(t0)};
+ ui()})();
+/* interconnect diagram */
+document.querySelectorAll('#ic g[data-info]').forEach(g=>g.onclick=()=>{document.querySelectorAll('#ic g.sel').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');$('icInfo').textContent=g.dataset.info});
+/* hydrate saved edits (tables, challenges, notes) */
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{const v=LS.get(el.dataset.k);if(v!==null)el.textContent=v;el.addEventListener('input',()=>LS.set(el.dataset.k,el.textContent))});
+if(typeof upd==='function')upd();
+
+calc();sim2();
+</script></body></html>
